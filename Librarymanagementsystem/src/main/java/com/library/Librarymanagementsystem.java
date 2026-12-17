@@ -9,13 +9,14 @@ import com.library.entity.Reader;
 import java.time.LocalDate;
 
 public class Librarymanagementsystem {
-
+   
     public static void main(String[] args) {
         // These 3 lines wake up Hibernate and create the tables!
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("LibraryPU");
         System.out.println("SUCCESS: Connected to Database and created tables!");
+        //Data Seeding
         // Inserts Publisher Records
-        Publisher pub1 = DataSeeder.insertPublisher(emf, "Dar El Shorouk", "info@shorouk.com", "Cairo, Egypt");
+       Publisher pub1 = DataSeeder.insertPublisher(emf, "Dar El Shorouk", "info@shorouk.com", "Cairo, Egypt");
         Publisher pub2 = DataSeeder.insertPublisher(emf, "Penguin Random House", "contact@penguin.com", "New York, USA");
         
         //Insert Author Records
@@ -24,7 +25,7 @@ public class Librarymanagementsystem {
         
         //Insert Reader Records
         Reader reader1 = DataSeeder.insertReader(emf, "Ibrahim", "Ashraf", "Active",
-                LocalDate.of(2024, 9, 1), LocalDate.of(2026, 1, 15));
+               LocalDate.of(2024, 9, 1), LocalDate.of(2026, 1, 15));
         Reader reader2 = DataSeeder.insertReader(emf, "Youssef", "Amr", "Active",
                 LocalDate.of(2025, 2, 10), LocalDate.of(2025, 10, 1));
         
@@ -44,6 +45,17 @@ public class Librarymanagementsystem {
         DataSeeder.insertBorrows(emf, book1, reader1);
         DataSeeder.insertBorrows(emf, book2, reader2);
         System.out.println("SUCCESS: Data seeding finished!");
+        
+        
+        // Data updating
+        DataDU.updateReaderStatus(emf, 2, "Inactive");
+        DataDU.updatePublisherAddress(emf, 1, "Nasr City, Cairo, Egypt");
+
+        // Data deletion 
+        DataDU.deleteBorrows(emf, 2L);
+        DataDU.deleteReaderNumber(emf, 2L);
+
+        System.out.println("SUCCESS: Update and Delete operations finished!");
        
         emf.close();
     }
