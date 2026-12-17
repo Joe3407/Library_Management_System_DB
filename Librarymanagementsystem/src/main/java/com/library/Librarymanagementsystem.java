@@ -2,6 +2,7 @@ package com.library;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import org.flywaydb.core.Flyway; 
 import com.library.entity.Author;
 import com.library.entity.Book;
 import com.library.entity.Publisher;
@@ -11,12 +12,24 @@ import java.time.LocalDate;
 public class Librarymanagementsystem {
    
     public static void main(String[] args) {
-        // These 3 lines wake up Hibernate and create the tables!
+        System.out.println("🚀 Starting Flyway database migrations...");
+        
+        Flyway flyway = Flyway.configure()
+                .dataSource("jdbc:postgresql://localhost:5432/Library_db", "postgres", "567489")
+                .baselineOnMigrate(true)
+                .load();
+                
+        flyway.migrate();
+        
+        System.out.println("✅ Flyway migrations completed successfully! Tables and objects are ready.");
+        // ------------------------------------
+
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("LibraryPU");
-        System.out.println("SUCCESS: Connected to Database and created tables!");
+        System.out.println("SUCCESS: Connected to Database via Hibernate!");
+        
         //Data Seeding
         // Inserts Publisher Records
-       Publisher pub1 = DataSeeder.insertPublisher(emf, "Dar El Shorouk", "info@shorouk.com", "Cairo, Egypt");
+        Publisher pub1 = DataSeeder.insertPublisher(emf, "Dar El Shorouk", "info@shorouk.com", "Cairo, Egypt");
         Publisher pub2 = DataSeeder.insertPublisher(emf, "Penguin Random House", "contact@penguin.com", "New York, USA");
         
         //Insert Author Records
@@ -45,7 +58,6 @@ public class Librarymanagementsystem {
         DataSeeder.insertBorrows(emf, book1, reader1);
         DataSeeder.insertBorrows(emf, book2, reader2);
         System.out.println("SUCCESS: Data seeding finished!");
-        
         
         // Data updating
         DataDU.updateReaderStatus(emf, 2, "Inactive");
