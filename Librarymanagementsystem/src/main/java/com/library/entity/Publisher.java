@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "publisher")
 public class Publisher {
-
+    // ATTRIBUTES
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "publisher_id")
@@ -20,10 +20,11 @@ public class Publisher {
     @Column(name = "address", length = 100)
     private String address;
 
-    // lma class book yt3ml
-    // @OneToMany(mappedBy = "publisher")
-    // private java.util.List<Book> books = new java.util.ArrayList<>();
+    // RELATIONS
+    @OneToMany(mappedBy = "publisher")
+    private java.util.List<Book> books = new java.util.ArrayList<>();
 
+    // CONSTURCTORS
     public Publisher() {
     }
 
@@ -33,6 +34,7 @@ public class Publisher {
         this.address = address;
     }
 
+    // GETTERS & SETTERS
     public Integer getPublisherId() {
         return publisherId;
     }

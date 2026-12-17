@@ -6,15 +6,9 @@ import jakarta.persistence.Persistence;
 public class Librarymanagementsystem {
 
     public static void main(String[] args) {
-        System.out.println("Creating tables in the database");
-
+        // These 3 lines wake up Hibernate and create the tables!
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("LibraryPU");
-
-        // INSEERts 
-
-        System.out.println("Finished!");
-
-        
+        System.out.println("SUCCESS: Connected to Database and created tables!");
         emf.close();
     }
 }
